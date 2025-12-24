@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Consultoria | Central de Inteligência</title>
+    
+    <!-- Google Fonts: Poppins (Identidade Live) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome para Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Configuração de Tokens da Marca -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        live: {
+                            bg: '#06192a',       /* Azul Petróleo Fundo */
+                            card: '#0A243D',     /* Azul Card */
+                            accent: '#00e800',   /* Verde Vibrante */
+                            text: '#ffffff',     /* Texto Principal */
+                            muted: '#cccccc',    /* Texto Secundário */
+                            border: 'rgba(255, 255, 255, 0.1)'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'neon': '0 0 15px rgba(0, 232, 0, 0.3)',
+                        'neon-hover': '0 0 25px rgba(0, 232, 0, 0.6)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos Globais */
+        body {
+            background-color: #06192a;
+            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* 1. Camada de Fundo Animada (Movimento Dinâmico de Cores) */
+        .dynamic-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -2;
+            background: radial-gradient(circle at 50% 50%, rgba(0, 80, 136, 0.2), transparent 60%),
+                        radial-gradient(circle at 80% 20%, rgba(0, 232, 0, 0.08), transparent 40%);
+            background-size: 200% 200%;
+            animation: auroraMove 15s ease-in-out infinite alternate;
+        }
+
+        @keyframes auroraMove {
+            0% { background-position: 0% 50%; transform: scale(1); }
+            50% { background-position: 100% 50%; transform: scale(1.1); }
+            100% { background-position: 0% 50%; transform: scale(1); }
+        }
+
+        /* 2. Camada de Textura de Cubos (Guia de Estilo) */
+        .texture-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            /* Textura de Cubos oficial do Guia */
+            background-image: url('https://www.transparenttextures.com/patterns/cubes.png');
+            background-attachment: fixed;
+            opacity: 0.4; /* Ajuste de opacidade para misturar com a cor de fundo */
+            pointer-events: none;
+        }
+
+        /* Animação de Entrada dos Cards */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-entry {
+            animation: fadeUp 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        /* Delay escalonado */
+        .card-entry:nth-child(1) { animation-delay: 0.1s; }
+        .card-entry:nth-child(2) { animation-delay: 0.2s; }
+        .card-entry:nth-child(3) { animation-delay: 0.3s; }
+        .card-entry:nth-child(4) { animation-delay: 0.4s; }
+        .card-entry:nth-child(5) { animation-delay: 0.5s; }
+
+        /* Botões */
+        .btn-live {
+            background-color: transparent;
+            border: 1px solid #00e800;
+            color: #00e800;
+            transition: all 0.3s ease;
+        }
+
+        .btn-live:hover {
+            background-color: #00e800;
+            color: #06192a;
+            box-shadow: 0 0 15px rgba(0, 232, 0, 0.5);
+            transform: translateY(-2px);
+        }
+
+        /* Cards Glassmorphism */
+        .gem-card {
+            background: rgba(10, 36, 61, 0.85); /* Fundo card */
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--live-border);
+            transition: all 0.3s ease;
+        }
+
+        .gem-card:hover {
+            border-color: #00e800;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+        }
+
+        .gem-card:hover .icon-box {
+            color: #00e800;
+            background: rgba(0, 232, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- Camadas de Fundo -->
+    <div class="dynamic-bg"></div> <!-- Movimento de Cor -->
+    <div class="texture-overlay"></div> <!-- Textura de Cubos -->
+
+    <!-- Header -->
+    <header class="w-full py-6 px-4 md:px-8 border-b border-white/5 bg-[#06192a]/80 sticky top-0 z-50 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto flex justify-center md:justify-start">
+            <!-- Logo Live Oficial -->
+            <img src="https://raw.githubusercontent.com/Clebito2/ConsultoriaLive/main/Logo%20live%20oficial-21.png" alt="Live Consultoria" class="h-16 md:h-20 w-auto object-contain transition-opacity hover:opacity-90">
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow container mx-auto px-4 py-12 max-w-7xl">
+        
+        <div class="text-center mb-16">
+            <h1 class="text-3xl md:text-5xl font-bold mb-4 tracking-tight text-white">Central de <span class="text-live-accent">Inteligência</span></h1>
+            <p class="text-live-muted max-w-2xl mx-auto text-lg font-light">
+                Acesse o ecossistema de agentes especializados da Live Consultoria. Potencialize seus resultados com tecnologia e estratégia.
+            </p>
+        </div>
+
+        <!-- Grid de Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+
+            <!-- Card 1: AgeQuodAgis -->
+            <article class="gem-card card-entry rounded-xl p-6 flex flex-col h-full border border-white/10">
+                <div class="flex items-start justify-between mb-4">
+                    <div class="icon-box w-12 h-12 rounded-lg bg-white/5 flex items-center justify-center text-white transition-colors duration-300">
+                        <i class="fa-solid fa-file-contract text-2xl"></i>
+                    </div>
+                    <span class="text-xs font-bold text-live-accent border border-live-accent/30 px-2 py-1 rounded bg-live-accent/5">Consultoria</span>
+                </div>
+                <h3 class="text-xl font-bold mb-2 text-white">AgeQuodAgis</h3>
+                <p class="text-live-muted text-sm mb-6 flex-grow leading-relaxed">
+                    Especialista na geração de propostas comerciais de alto impacto. Estrutura ofertas irresistíveis baseadas nas dores e desejos do cliente.
+                </p>
+                <a href="https://gemini.google.com/gem/1ub4yObvvIV8FfNy6xCt_C_6lCkzE8hBh?usp=sharing" target="_blank" class="btn-live w-full py-3 rounded-lg font-semibold text-center flex items-center justify-center gap-2 group">
+                    <span>Acessar Agente</span>
+                    <i class="fa-solid fa-arrow-right text-sm group-hover:translate-x-1 transition-transform"></i>
+                </a>
+            </article>
+
+            <!-- Card 2: Criador de Prompts -->
+            <article class="gem-card card-entry rounded-xl p-6 flex flex-col h-full border border-white/10">
+                <div class="flex items-start justify-between mb-4">
+                    <div class="icon-box w-12 h-12 rounded-lg bg-white/5 flex items-center justify-center text-white transition-colors duration-300">
+                        <i class="fa-solid fa-wand-magic-sparkles text-2xl"></i>
+                    </div>
+                    <span class="text-xs font-bold text-live-accent border border-live-accent/30 px-2 py-1 rounded bg-live-accent/5">Engenharia</span>
+                </div>
+                <h3 class="text-xl font-bold mb-2 text-white">Criador de Prompts</h3>
+                <p class="text-live-muted text-sm mb-6 flex-grow leading-relaxed">
+                    Desenvolvido por Cléber Donato. Refina e estrutura prompts complexos para extrair o máximo potencial dos modelos de IA.
+                </p>
+                <a href="https://gemini.google.com/gem/10M_d4Up6VUVCjrWtnej4Bt1y9JTmudr4?usp=sharing" target="_blank" class="btn-live w-full py-3 rounded-lg font-semibold text-center flex items-center justify-center gap-2 group">
+                    <span>Acessar Agente</span>
+                    <i class="fa-solid fa-arrow-right text-sm group-hover:translate-x-1 transition-transform"></i>
+                </a>
+            </article>
+
+            <!-- Card 3: Orquestrador de Eventos -->
+            <article class="gem-card card-entry rounded-xl p-6 flex flex-col h-full border border-white/10">
+                <div class="flex items-start justify-between mb-4">
+                    <div class="icon-box w-12 h-12 rounded-lg bg-white/5 flex items-center justify-center text-white transition-colors duration-300">
+                        <i class="fa-solid fa-clipboard-list text-2xl"></i>
+                    </div>
+                    <span class="text-xs font-bold text-live-accent border border-live-accent/30 px-2 py-1 rounded bg-live-accent/5">Logística</span>
+                </div>
+                <h3 class="text-xl font-bold mb-2 text-white">Orquestrador de Eventos</h3>
+                <p class="text-live-muted text-sm mb-6 flex-grow leading-relaxed">
+                    Planejamento detalhado e gestão de cronogramas. Garante que nada seja esquecido na organização de eventos corporativos e treinamentos.
+                </p>
+                <a href="https://gemini.google.com/gem/1dcE-AK3dpJhIKeK8KwU2R2_hBRkA23jl?usp=sharing" target="_blank" class="btn-live w-full py-3 rounded-lg font-semibold text-center flex items-center justify-center gap-2 group">
+                    <span>Acessar Agente</span>
+                    <i class="fa-solid fa-arrow-right text-sm group-hover:translate-x-1 transition-transform"></i>
+                </a>
+            </article>
+
+            <!-- Card 4: Designer ID Visual -->
+            <article class="gem-card card-entry rounded-xl p-6 flex flex-col h-full border border-white/10">
+                <div class="flex items-start justify-between mb-4">
+                    <div class="icon-box w-12 h-12 rounded-lg bg-white/5 flex items-center justify-center text-white transition-colors duration-300">
+                        <i class="fa-solid fa-pen-nib text-2xl"></i>
+                    </div>
+                    <span class="text-xs font-bold text-live-accent border border-live-accent/30 px-2 py-1 rounded bg-live-accent/5">Design</span>
+                </div>
+                <h3 class="text-xl font-bold mb-2 text-white">Designer ID Visual</h3>
+                <p class="text-live-muted text-sm mb-6 flex-grow leading-relaxed">
+                    Especialista na Identidade Visual da Live. Cria layouts, sugere composições e garante a coerência estética da marca.
+                </p>
+                <a href="https://gemini.google.com/gem/1CG4U3vm5gYWftYql4_xw7j_Xjec7jRu-?usp=sharing" target="_blank" class="btn-live w-full py-3 rounded-lg font-semibold text-center flex items-center justify-center gap-2 group">
+                    <span>Acessar Agente</span>
+                    <i class="fa-solid fa-arrow-right text-sm group-hover:translate-x-1 transition-transform"></i>
+                </a>
+            </article>
+
+            <!-- Card 5: Briefing Executivo -->
+            <article class="gem-card card-entry rounded-xl p-6 flex flex-col h-full border border-white/10">
+                <div class="flex items-start justify-between mb-4">
+                    <div class="icon-box w-12 h-12 rounded-lg bg-white/5 flex items-center justify-center text-white transition-colors duration-300">
+                        <i class="fa-solid fa-chess-rook text-2xl"></i>
+                    </div>
+                    <span class="text-xs font-bold text-live-accent border border-live-accent/30 px-2 py-1 rounded bg-live-accent/5">Estratégia</span>
+                </div>
+                <h3 class="text-xl font-bold mb-2 text-white">Briefing Executivo</h3>
+                <p class="text-live-muted text-sm mb-6 flex-grow leading-relaxed">
+                    Baseado na metodologia "Academia Lendária". Sintetiza informações complexas em briefings claros e acionáveis para tomadores de decisão.
+                </p>
+                <a href="https://gemini.google.com/gem/1-XsacNdAva3HvIMii-c02r7BAa4Q9gbu?usp=sharing" target="_blank" class="btn-live w-full py-3 rounded-lg font-semibold text-center flex items-center justify-center gap-2 group">
+                    <span>Acessar Agente</span>
+                    <i class="fa-solid fa-arrow-right text-sm group-hover:translate-x-1 transition-transform"></i>
+                </a>
+            </article>
+
+             <!-- Card Placeholder (Futuro) -->
+             <article class="gem-card rounded-xl p-6 flex flex-col h-full border border-dashed border-white/20 opacity-60 hover:opacity-100 flex items-center justify-center min-h-[250px] transition-all duration-300 cursor-pointer hover:border-live-accent/50 group">
+                <div class="text-center group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-plus text-3xl text-live-muted mb-3 group-hover:text-live-accent"></i>
+                    <h3 class="text-lg font-semibold text-live-muted group-hover:text-white">Novo Agente</h3>
+                    <p class="text-xs text-live-muted mt-2">Em breve</p>
+                </div>
+            </article>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 bg-[#04121f] py-8 mt-12">
+        <div class="container mx-auto px-4 text-center">
+            <img src="https://raw.githubusercontent.com/Clebito2/ConsultoriaLive/main/Logo%20live%20oficial-21.png" alt="Live Consultoria" class="h-8 w-auto mx-auto mb-4 opacity-50 grayscale hover:grayscale-0 transition-all">
+            <p class="text-live-muted text-sm">
+                &copy; 2025 Live Consultoria. Todos os direitos reservados.
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
