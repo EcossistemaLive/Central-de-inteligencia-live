@@ -99,12 +99,14 @@
             opacity: 0;
         }
 
-        /* Delay escalonado */
+        /* Delay escalonado (Atualizado para incluir novos cards) */
         .card-entry:nth-child(1) { animation-delay: 0.1s; }
         .card-entry:nth-child(2) { animation-delay: 0.2s; }
         .card-entry:nth-child(3) { animation-delay: 0.3s; }
         .card-entry:nth-child(4) { animation-delay: 0.4s; }
         .card-entry:nth-child(5) { animation-delay: 0.5s; }
+        .card-entry:nth-child(6) { animation-delay: 0.6s; }
+        .card-entry:nth-child(7) { animation-delay: 0.7s; }
 
         /* Botões */
         .btn-live {
@@ -258,8 +260,26 @@
                 </a>
             </article>
 
+            <!-- Card 6: Eugene Schwartz -->
+            <article class="gem-card card-entry rounded-xl p-6 flex flex-col h-full border border-white/10">
+                <div class="flex items-start justify-between mb-4">
+                    <div class="icon-box w-12 h-12 rounded-lg bg-white/5 flex items-center justify-center text-white transition-colors duration-300">
+                        <i class="fa-solid fa-feather-pointed text-2xl"></i>
+                    </div>
+                    <span class="text-xs font-bold text-live-accent border border-live-accent/30 px-2 py-1 rounded bg-live-accent/5">Copywriting</span>
+                </div>
+                <h3 class="text-xl font-bold mb-2 text-white">Eugene Schwartz</h3>
+                <p class="text-live-muted text-sm mb-6 flex-grow leading-relaxed">
+                    Copywriter de elite. Mestre em níveis de consciência e psicologia de vendas para criar ofertas irresistíveis.
+                </p>
+                <a href="https://gemini.google.com/gem/187aBmLCrL1Aa_jpQ2pPmo13OU5OW2R-a?usp=sharing" target="_blank" class="btn-live w-full py-3 rounded-lg font-semibold text-center flex items-center justify-center gap-2 group">
+                    <span>Acessar Agente</span>
+                    <i class="fa-solid fa-arrow-right text-sm group-hover:translate-x-1 transition-transform"></i>
+                </a>
+            </article>
+
              <!-- Card Placeholder (Futuro) -->
-             <article class="gem-card rounded-xl p-6 flex flex-col h-full border border-dashed border-white/20 opacity-60 hover:opacity-100 flex items-center justify-center min-h-[250px] transition-all duration-300 cursor-pointer hover:border-live-accent/50 group">
+             <article class="gem-card card-entry rounded-xl p-6 flex flex-col h-full border border-dashed border-white/20 opacity-60 hover:opacity-100 flex items-center justify-center min-h-[250px] transition-all duration-300 cursor-pointer hover:border-live-accent/50 group">
                 <div class="text-center group-hover:scale-105 transition-transform">
                     <i class="fa-solid fa-plus text-3xl text-live-muted mb-3 group-hover:text-live-accent"></i>
                     <h3 class="text-lg font-semibold text-live-muted group-hover:text-white">Novo Agente</h3>
